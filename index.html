@@ -92,12 +92,8 @@
       }
       .slot.active .tile{ box-shadow:0 0 0 3px var(--gold), 0 0 30px rgba(232,194,104,.45), inset 0 0 0 2px rgba(255,255,255,.2); }
       .slot .icon-wrap{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; pointer-events:none; }
-      .slot .icon-wrap img{ width:74%; height:74%; object-fit:contain; filter:drop-shadow(0 3px 6px rgba(0,0,0,.5)); }
+      .slot .icon-wrap img{ width:115%; height:115%; max-width:none; flex:none; object-fit:contain; filter:drop-shadow(0 3px 6px rgba(0,0,0,.5)); }
       .slot .plus{ font-size:2rem; color:rgba(220,205,255,.65); font-weight:300; line-height:1; }
-      .slot .ticks{ position:absolute; top:-4%; right:9%; display:none; gap:3px; transform:rotate(18deg); pointer-events:none; }
-      .slot.filled .ticks{ display:flex; }
-      .slot .ticks i{ display:block; width:5px; border-radius:3px; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.6); }
-      .slot .ticks i:nth-child(1){ height:17px; } .slot .ticks i:nth-child(2){ height:21px; } .slot .ticks i:nth-child(3){ height:25px; }
       .slot .pos-badge{
         position:absolute; left:50%; bottom:-9px; transform:translateX(-50%);
         background:#0a0614; color:var(--purple-hi); border:1px solid var(--line);
@@ -467,9 +463,6 @@ window.PERK_ICONS={"perks/killer/a-nurse-s-calling.webp":"data:image/webp;base64
                 wrap.appendChild(plus);
               }
               btn.appendChild(wrap);
-              var ticks = document.createElement("span"); ticks.className = "ticks";
-              ticks.innerHTML = "<i></i><i></i><i></i>";
-              btn.appendChild(ticks);
               var badge = document.createElement("span"); badge.className = "pos-badge";
               badge.textContent = POS_ARROW[i] + " " + POS_LABEL[i];
               btn.appendChild(badge);
@@ -866,19 +859,6 @@ window.PERK_ICONS={"perks/killer/a-nurse-s-calling.webp":"data:image/webp;base64
           if (cur) lines.push(cur);
           return lines;
         }
-        function drawTicks(ctx, x, y){
-          ctx.save();
-          ctx.translate(x, y); ctx.rotate(0.32);
-          ctx.fillStyle = "#ffffff";
-          var hs = [30, 38, 46];
-          for (var i=0;i<3;i++){
-            var h = hs[i], w = 9, xx = i * 17;
-            ctx.beginPath();
-            if (ctx.roundRect) ctx.roundRect(xx, -h, w, h, 4); else ctx.rect(xx, -h, w, h);
-            ctx.fill();
-          }
-          ctx.restore();
-        }
         function drawDiamond(ctx, cx, cy, side, perk, iconImg){
           var half = side / 2;
           ctx.save();
@@ -898,12 +878,11 @@ window.PERK_ICONS={"perks/killer/a-nurse-s-calling.webp":"data:image/webp;base64
           ctx.stroke();
           ctx.restore();
           if (perk && iconImg){
-            var s = side * 0.78;
+            var s = side * 1.15;
             ctx.save();
             ctx.shadowColor = "rgba(0,0,0,.5)"; ctx.shadowBlur = 10; ctx.shadowOffsetY = 4;
             ctx.drawImage(iconImg, cx - s/2, cy - s/2, s, s);
             ctx.restore();
-            drawTicks(ctx, cx + side * 0.30, cy - side * 0.44);
           } else if (!perk){
             ctx.save();
             ctx.fillStyle = "rgba(220,205,255,.5)";
