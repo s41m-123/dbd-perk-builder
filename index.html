@@ -92,7 +92,7 @@
       }
       .slot.active .tile{ box-shadow:0 0 0 3px var(--gold), 0 0 30px rgba(232,194,104,.45), inset 0 0 0 2px rgba(255,255,255,.2); }
       .slot .icon-wrap{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; pointer-events:none; }
-      .slot .icon-wrap img{ width:115%; height:115%; max-width:none; flex:none; object-fit:contain; filter:drop-shadow(0 3px 6px rgba(0,0,0,.5)); }
+      .slot .icon-wrap img{ width:130%; height:130%; max-width:none; flex:none; object-fit:contain; filter:drop-shadow(0 3px 6px rgba(0,0,0,.5)); }
       .slot .plus{ font-size:2rem; color:rgba(220,205,255,.65); font-weight:300; line-height:1; }
       .slot .pos-badge{
         position:absolute; left:50%; bottom:-9px; transform:translateX(-50%);
@@ -159,7 +159,7 @@
       .detail-top{ display:flex; gap:16px; align-items:flex-start; }
       .detail-diamond{ flex:none; width:92px; height:92px; position:relative; }
       .detail-diamond .tile{ position:absolute; inset:8px; transform:rotate(45deg); border-radius:10%; background:linear-gradient(145deg,#9668e0,#472578); border:2px solid #0a0614; box-shadow:inset 0 0 0 2px rgba(255,255,255,.14); }
-      .detail-diamond img{ position:absolute; inset:0; margin:auto; width:70%; height:70%; object-fit:contain; }
+      .detail-diamond img{ position:absolute; inset:0; margin:auto; width:112%; height:112%; max-width:none; object-fit:contain; filter:drop-shadow(0 2px 5px rgba(0,0,0,.5)); }
       .detail-names{ min-width:0; }
       .detail-jp{ font-size:1.3rem; font-weight:900; line-height:1.3; overflow-wrap:anywhere; }
       .detail-en{ color:var(--sub); font-family:"Oswald",sans-serif; letter-spacing:.05em; font-size:.9rem; margin-top:2px; }
@@ -190,12 +190,12 @@
       .perk-card{
         position:relative; border:1px solid var(--line); background:linear-gradient(180deg,#171327,#100d1c);
         border-radius:12px; padding:10px 6px 9px; cursor:pointer; color:var(--txt);
-        font-family:"Noto Sans JP",sans-serif; display:flex; flex-direction:column; align-items:center; gap:7px; min-height:7.2rem;
+        font-family:"Noto Sans JP",sans-serif; display:flex; flex-direction:column; align-items:center; gap:7px; min-height:7.5rem;
       }
       .perk-card:hover{ border-color:var(--purple); }
-      .perk-card .mini-diamond{ width:56px; height:56px; position:relative; flex:none; }
+      .perk-card .mini-diamond{ width:60px; height:60px; position:relative; flex:none; }
       .perk-card .mini-diamond .tile{ position:absolute; inset:5px; transform:rotate(45deg); border-radius:14%; background:linear-gradient(145deg,#8a5adf,#472578); border:2px solid #0a0614; }
-      .perk-card .mini-diamond img{ position:absolute; inset:0; margin:auto; width:72%; height:72%; object-fit:contain; }
+      .perk-card .mini-diamond img{ position:absolute; inset:0; margin:auto; width:125%; height:125%; max-width:none; object-fit:contain; filter:drop-shadow(0 2px 4px rgba(0,0,0,.5)); }
       .perk-card .pname{ font-size:.72rem; font-weight:700; line-height:1.35; text-align:center; overflow-wrap:anywhere; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
       .perk-card .inbuild{
         position:absolute; top:6px; right:6px; background:var(--gold); color:#241a02; font-weight:900;
@@ -878,7 +878,7 @@ window.PERK_ICONS={"perks/killer/a-nurse-s-calling.webp":"data:image/webp;base64
           ctx.stroke();
           ctx.restore();
           if (perk && iconImg){
-            var s = side * 1.15;
+            var s = side * 1.30;
             ctx.save();
             ctx.shadowColor = "rgba(0,0,0,.5)"; ctx.shadowBlur = 10; ctx.shadowOffsetY = 4;
             ctx.drawImage(iconImg, cx - s/2, cy - s/2, s, s);
