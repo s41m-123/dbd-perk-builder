@@ -196,9 +196,9 @@
         font-family:"Noto Sans JP",sans-serif; display:flex; flex-direction:column; align-items:center; gap:7px; min-height:7.5rem; min-width:0; width:100%; overflow:hidden;
       }
       .perk-card:hover{ border-color:var(--purple); }
-      .perk-card .mini-diamond{ width:60px; height:60px; position:relative; flex:none; }
-      .perk-card .mini-diamond .tile{ position:absolute; inset:5px; transform:rotate(45deg); border-radius:14%; background:linear-gradient(145deg,#8a5adf,#472578); border:2px solid #0a0614; }
-      .perk-card .mini-diamond img{ position:absolute; inset:0; margin:auto; width:125%; height:125%; max-width:none; object-fit:contain; filter:drop-shadow(0 2px 4px rgba(0,0,0,.5)); }
+      .perk-card .mini-diamond{ width:100%; max-width:84px; aspect-ratio:1/1; position:relative; flex:none; }
+      .perk-card .mini-diamond .tile{ position:absolute; inset:14.6%; transform:rotate(45deg); border-radius:14%; background:linear-gradient(145deg,#8a5adf,#472578); border:2px solid #0a0614; }
+      .perk-card .mini-diamond img{ position:absolute; inset:0; margin:auto; width:102%; height:102%; max-width:none; object-fit:contain; filter:drop-shadow(0 2px 4px rgba(0,0,0,.5)); }
       .perk-card .pname{ font-size:.72rem; font-weight:700; line-height:1.35; text-align:center; width:100%; min-width:0; overflow-wrap:anywhere; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
       .perk-card .inbuild{
         position:absolute; top:6px; right:6px; background:var(--gold); color:#241a02; font-weight:900;
@@ -211,7 +211,6 @@
       @media(max-width:380px){
         .grid{ gap:8px; }
         .perk-card{ padding:8px 4px 8px; }
-        .perk-card .mini-diamond{ width:52px; height:52px; }
       }
       /* ---------- modal ---------- */
       .modal-backdrop{
