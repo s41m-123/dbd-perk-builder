@@ -25,7 +25,7 @@
         --gold:#e8c268; --red:#e0483e; --teal:#39c2b5;
         --radius:14px;
       }
-      html{ color-scheme: dark; }
+      html{ color-scheme: dark; -webkit-text-size-adjust:100%; text-size-adjust:100%; }
       html, body{ overflow-x:hidden; overflow-x:clip; }
       body{
         margin:0; background:
@@ -162,13 +162,21 @@
       .detail-diamond{ flex:none; width:92px; height:92px; position:relative; }
       .detail-diamond .tile{ position:absolute; inset:8px; transform:rotate(45deg); border-radius:10%; background:linear-gradient(145deg,#9668e0,#472578); border:2px solid #0a0614; box-shadow:inset 0 0 0 2px rgba(255,255,255,.14); }
       .detail-diamond img{ position:absolute; inset:0; margin:auto; width:112%; height:112%; max-width:none; object-fit:contain; filter:drop-shadow(0 2px 5px rgba(0,0,0,.5)); }
-      .detail-names{ min-width:0; }
+      .detail-names{ flex:1 1 auto; min-width:0; }
       .detail-jp{ font-size:1.3rem; font-weight:900; line-height:1.3; overflow-wrap:anywhere; }
-      .detail-en{ color:var(--sub); font-family:"Oswald",sans-serif; letter-spacing:.05em; font-size:.9rem; margin-top:2px; }
-      .detail-meta{ color:var(--sub); font-size:.82rem; margin-top:6px; }
+      .detail-en{ color:var(--sub); font-family:"Oswald",sans-serif; letter-spacing:.05em; font-size:.9rem; margin-top:2px; overflow-wrap:anywhere; }
+      .detail-meta{ color:var(--sub); font-size:.82rem; margin-top:6px; overflow-wrap:anywhere; }
       .tag-chips{ display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
       .tag-chips span{ font-size:.72rem; font-weight:700; color:var(--purple-hi); border:1px solid var(--line); border-radius:99px; padding:3px 10px; background:var(--panel2); }
-      .detail-desc{ margin-top:14px; line-height:1.85; font-size:.95rem; color:#ddd7ef; white-space:pre-wrap; }
+      .detail-desc{ margin-top:14px; line-height:1.85; font-size:.95rem; color:#ddd7ef; text-align:left; }
+      .detail-desc p{ margin:0; padding:0; text-align:left; text-indent:0; overflow-wrap:anywhere; }
+      .detail-desc p.bullet{ padding-left:1em; text-indent:-1em; }
+      @media(max-width:400px){
+        .detail{ padding:14px; }
+        .detail-top{ gap:12px; }
+        .detail-diamond{ width:78px; height:78px; }
+        .detail-jp{ font-size:1.18rem; }
+      }
       .detail-desc-label{ font-size:.75rem; font-weight:700; letter-spacing:.14em; color:var(--sub); margin-top:16px; }
       .detail-actions{ display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
       .btn.danger{ border-color:rgba(224,72,62,.55); color:#ff9d97; }
@@ -545,8 +553,19 @@ window.PERK_ICONS={"perks/killer/a-nurse-s-calling.webp":"data:image/webp;base64
           var lab2 = document.createElement("div"); lab2.className = "detail-desc-label";
           lab2.textContent = "効果（公式テキスト）";
           els.detail.appendChild(lab2);
-          var desc = document.createElement("p"); desc.className = "detail-desc";
-          desc.textContent = perk.d || "説明文がありません。";
+          var desc = document.createElement("div"); desc.className = "detail-desc";
+          var rawDesc = perk.d || "説明文がありません。";
+          rawDesc.split(/\r\n|\r|\n/).forEach(function(line){
+            var t = line.replace(/^[\s　]+/, "").replace(/[\s　]+$/, "");
+            if (!t) return;
+            var lp = document.createElement("p");
+            if (t.charAt(0) === "・" || t.charAt(0) === "•") lp.className = "bullet";
+            lp.textContent = t;
+            desc.appendChild(lp);
+          });
+          if (!desc.firstChild){
+            var lp0 = document.createElement("p"); lp0.textContent = "説明文がありません。"; desc.appendChild(lp0);
+          }
           els.detail.appendChild(desc);
 
           var acts = document.createElement("div"); acts.className = "detail-actions";
